@@ -1,0 +1,35 @@
+<h1>Registered users</h1>
+<section class="panel">
+<form class="filters">
+<label>Name, roll number or email<input type="search" name="q" value="<%= q.q||'' %>"></label><%- include('input',{name:'role',label:'Account type',items:[['student','Student'],['admin','Administrator']],required:false,blank:'All',value:q.role}) %><% for(const [name,label] of [['department','Department'],['academic_year','Academic year']]){ %><%- include('input',{name,label,items:opts[name],required:false,blank:'All',value:q[name]}) %><% } %>
+<div class="actions">
+<button>Search</button>
+<a href="<%= url %>">Clear</a>
+</div>
+</form>
+</section>
+<section class="panel">
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>User</th>
+<th>Role</th>
+<th>Roll number</th>
+<th>Department</th>
+<th>Year</th>
+<th>Registered</th>
+<th>Complaints</th></tr>
+</thead>
+<tbody><% for(const r of rows){ %>
+<tr>
+<td><strong><%= r.full_name %></strong><small><%= r.email %></small></td>
+<td><%= r.role==='admin'?'Administrator':'Student' %></td>
+<td><%= r.roll_number %></td>
+<td><%= r.department %></td>
+<td><%= r.academic_year %></td>
+<td><time datetime="<%= r.created_at %>"><%= r.created_at %></time></td>
+<td><%= r.n %></td></tr><% } %>
+</tbody>
+</table>
+</div><% if(!count){ %><p>No matching students.</p><% } %><%- include('pager') %>
+</section>

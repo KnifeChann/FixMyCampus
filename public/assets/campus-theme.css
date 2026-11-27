@@ -1,0 +1,88 @@
+/* Campus poster theme. Shared controls keep their shape on public and private pages. */
+:root {
+  --paper: #f8f5eb;
+  --ink: #191817;
+  --lime: #c3f34d;
+  --pink: #ff83a8;
+  --violet: #643bce;
+  --navy: var(--ink);
+  --blue: var(--violet);
+  --bg: var(--paper);
+  --border: #262320;
+  --muted: #504d49;
+  --mono: ui-monospace, Consolas, monospace;
+}
+body { background: var(--paper); }
+h1, h2, h3, .brand { font-family: "Arial Black", system-ui, sans-serif; font-weight: 900; }
+h1, .landing h2 { text-transform: uppercase; }
+a { color: #502eac; }
+button, .btn, .secondary {
+  border: 2px solid var(--ink); border-radius: 0; box-shadow: 3px 3px var(--ink);
+  font-family: var(--mono); font-weight: 700;
+}
+button, .btn { background: var(--lime); color: var(--ink); }
+button:hover, .btn:hover { background: #d6ff85; color: var(--ink); }
+button:active, .btn:active { transform: translate(2px,2px); box-shadow: 1px 1px var(--ink); }
+.public { padding: 0 3vw; border-block: 2px solid; background: #fff; }
+.public .brand { background: var(--lime); border-inline: 2px solid; padding: 12px 18px; }
+.brand svg { background: transparent; color: currentColor; }
+.public nav { font: 700 13px var(--mono); }
+.public nav .btn { padding: 18px; box-shadow: none; background: var(--violet); color: white; }
+.landing { border-inline: 2px solid; }
+.landing .hero { grid-template-columns: 1fr 1fr; gap: 0; padding: 0; border-bottom: 2px solid; background: var(--paper); }
+.hero-copy {
+  height: 100%; max-width: none; padding: clamp(28px,5vw,82px); display: grid; align-content: center;
+  background-image: linear-gradient(#20202016 1px,transparent 1px),linear-gradient(90deg,#20202016 1px,transparent 1px);
+  background-size: 23px 23px;
+}
+.hero-copy h1 { font-size: clamp(37px,4.8vw,72px); line-height: .99; }
+.hero-copy h1 em { color: var(--ink); background: var(--lime); }
+.hero-copy p { font-family: var(--mono); }
+.campus {
+  align-self: stretch; height: auto; min-height: 360px; background: var(--pink); border: 0;
+  border-left: 2px solid var(--ink); border-radius: 0;
+}
+.campus .sun { background: var(--lime); border: 2px solid var(--ink); }
+.campus .tower { border-color: var(--ink); background: #ffedc2; }
+.campus .wing { border-color: var(--ink); }
+.sample-ticket {
+  position: absolute; z-index: 1; bottom: 4%; right: 5%; display: grid; gap: 4px;
+  background: var(--violet); color: white; padding: 14px 18px; border: 2px solid var(--ink);
+  box-shadow: 5px 5px var(--ink); font: 13px/1.4 var(--mono);
+}
+.sample-ticket small { color: #e1ff9f; }
+.landing .issue-strip { padding: 0; display: flex; flex-wrap: wrap; border-bottom: 2px solid; }
+.issue-strip > * { padding: 17px 12px; display: flex; gap: 8px; align-items: center; justify-content: center; flex: 1 1 auto; font: 700 13px var(--mono); }
+.issue-strip strong { background: var(--violet); color: white; text-transform: uppercase; }
+.panel, .features article, .flow li, .metrics article { border: 2px solid var(--ink); border-radius: 0; }
+.features { gap: 0; background: var(--ink); border: 1px solid; }
+.features article { border-width: 1px; }
+.features article > svg, .metrics svg { color: var(--ink); }
+.landing #how { background: var(--lime); border-block: 2px solid; }
+.flow li, .auth { box-shadow: 4px 4px var(--ink); }
+.about { background: var(--paper); }
+.chips span, .badge { border-radius: 0; border: 1px solid currentColor; font-family: var(--mono); }
+aside { background: var(--paper); border-right: 2px solid var(--ink); }
+aside .brand, aside small, aside nav a, aside .plain { color: var(--ink); }
+aside .brand { padding: 10px; background: var(--lime); border: 2px solid; }
+aside nav a { border: 2px solid transparent; border-radius: 0; }
+aside .active { color: white; background: var(--violet); border-color: var(--ink); }
+.top { border-bottom: 2px solid; }
+.metrics article { box-shadow: 3px 3px var(--ink); }
+.metrics article:nth-child(1) { background: var(--lime); }
+.metrics article:nth-child(3) { background: #f3eafa; }
+.metrics article:nth-child(4) { background: #ffe2ed; }
+th { background: #f1ebfb; color: var(--ink); font: 700 13px var(--mono); }
+input,select,textarea,.drop,.notice,.alert { border-radius: 0; }
+.drop { border: 2px dashed var(--violet); background: #f5f0ff; }
+.notice, .alert { border: 2px solid var(--ink); }
+.tracker [aria-current] { color: var(--violet); }
+footer { border-top: 2px solid var(--ink); }
+@media(max-width:700px) {
+  .landing .hero { grid-template-columns: 1fr; }
+  .campus { min-height: 250px; border-left: 0; border-top: 2px solid; }
+  .public { min-height: 55px; }
+  .public .brand { padding: 9px 12px; }
+  .issue-strip > * { padding: 12px 8px; }
+  .sample-ticket { padding: 9px 12px; font-size: 11px; }
+}

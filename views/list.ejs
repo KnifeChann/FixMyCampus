@@ -1,0 +1,21 @@
+<% const admin=user.role==='admin'; %>
+<div class="headline">
+<div>
+<h1><%= title %></h1><p><%= admin?'Review and assign campus maintenance reports.':'Search your reports and check the latest updates.' %></p>
+</div><% if(admin){ %>
+<a class="btn" href="/admin/complaints/export?<%= new URLSearchParams(q) %>">Export CSV</a><% }else{ %>
+<a class="btn" href="/student/report">Report new issue</a><% } %>
+</div>
+<section class="panel">
+<form class="filters" method="get">
+<label>Search<input name="q" type="search" value="<%= q.q||'' %>" placeholder="Reference, title or description"></label><% for(const [name,label,items] of [['status','Status',opts.status],['category','Category',opts.category],['priority','Priority',opts.priority],...(admin?[['building','Building',buildings],['assigned_department','Assigned team',opts.assigned_department]]:[])]){ %><%- include('input',{name,label,items,value:q[name],required:false,blank:'All'}) %><% } %><% if(admin){ %>
+<label>Submission date<input type="date" name="date" value="<%= q.date||'' %>"></label><% } %>
+<%- include('input',{name:'sort',label:'Sort',value:q.sort,required:false,items:[['newest','Newest first'],['oldest','Oldest first'],['updated','Recently updated'],...(admin?[['priority','Highest priority']]:[])]}) %>
+<div class="actions">
+<button>Apply filters</button>
+<a href="<%= url %>">Clear filters</a>
+</div>
+</form>
+</section>
+<section class="panel"><%- include('table') %><%- include('pager') %>
+</section>

@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><%= title %> · FixMyCampus</title><link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/campus-theme.css"><script defer src="/assets/icons.js"></script><script defer src="/assets/main.js"></script></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<% const inside=user && view!=='landing'; const base=user?'/'+user.role:''; %>
+<% if(inside){ %><aside id="menu">
+<a class="brand" href="/"><i data-lucide="landmark"></i>FixMyCampus</a><small>Campus workspace</small>
+<nav>
+<% const nav=user.role==='admin'?[['dashboard','Overview','layout-dashboard'],['complaints','Manage complaints','clipboard-list'],['students','Registered users','users'],['requests','Admin access requests','user-check']]:[['dashboard','Dashboard','layout-dashboard'],['report','Report an issue','circle-plus'],['complaints','My complaints','clipboard-list'],['profile','My profile','user'],['access','Request admin access','user-check']];for(const [route,label,icon] of nav){ %>
+<a class="<%= url.startsWith(base+'/'+route)?'active':'' %>" href="<%= route==='access'?'/admin/request':base+'/'+route %>"><i data-lucide="<%= icon %>"></i><%= label %></a><% } %>
+</nav>
+<form class="logout" method="post" action="/logout">
+<input type="hidden" name="_csrf" value="<%= csrf %>">
+<button class="plain"><i data-lucide="log-out"></i>Log out</button>
+</form></aside>
+<div class="workspace">
+<header class="top">
+<button class="mobile" data-menu aria-controls="menu" aria-expanded="false">Menu</button><span><%= user.role==='admin'?'Administration':'Student workspace' %></span><strong><%= user.full_name %></strong>
+</header>
+<% }else{ %>
+<header class="public">
+<a class="brand" href="/"><i data-lucide="landmark"></i>FixMyCampus</a>
+<button class="mobile" data-menu aria-controls="menu" aria-expanded="false">Menu</button>
+<nav id="menu">
+<a href="/">Home</a>
+<a href="/#features">Features</a>
+<a href="/#how">How it works</a>
+<a href="/#about">About</a><% if(user){ %>
+<a class="btn" href="<%= base %>/dashboard">Dashboard</a><% }else{ %>
+<a href="/login">Login</a>
+<a class="btn" href="/register">Register</a><% } %>
+</nav>
+</header><% } %>
+<main id="main" class="<%= inside?'inner':view==='landing'?'landing':'account-wrap' %>">
+<% if(notice){ %>
+<div class="notice" role="status"><%= notice %>
+</div><% } %>
+<% if(error && view!=='error'){ %>
+<div class="alert" role="alert"><%= error %>
+</div><% } %>
+<%- include(view) %>
+</main>
+<footer><strong>FixMyCampus</strong><span>Campus maintenance reporting · B.Tech CSE (IoT) mini project</span>
+<a href="/#about">About</a><span>© <%= new Date().getFullYear() %></span>
+</footer><% if(inside){ %>
+</div><% } %>
+</body>
+</html>

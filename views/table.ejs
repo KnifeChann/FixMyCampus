@@ -1,0 +1,27 @@
+<% const admin=user.role==='admin';if(rows.length){ %>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Reference / title</th><% if(admin){ %>
+<th>Student</th><% } %>
+<th>Category / location</th>
+<th>Priority</th>
+<th>Status</th><% if(admin){ %>
+<th>Department</th><% } %>
+<th>Submitted</th>
+<th>Action</th></tr>
+</thead>
+<tbody><% for(const c of rows){ %>
+<tr>
+<td><small><%= c.reference_id %></small><strong><%= c.title %></strong></td><% if(admin){ %>
+<td><%= c.full_name %><small><%= c.roll_number %></small></td><% } %>
+<td><%= c.category %><small><%= [c.building,c.room].filter(Boolean).join(' · ') %></small></td>
+<td><%= c.priority %></td>
+<td><span class="badge <%= c.status.replace(' ','') %>"><%= c.status %></span></td><% if(admin){ %>
+<td><%= c.assigned_department %></td><% } %>
+<td><time datetime="<%= c.created_at %>"><%= c.created_at.slice(0,10) %></time></td>
+<td>
+<a href="/<%= user.role %>/complaints/<%= c.id %>"><%= admin?'Manage':'View details' %></a></td></tr><% } %>
+</tbody>
+</table>
+</div><% }else{ %><p>No complaints match this view.</p><% } %>

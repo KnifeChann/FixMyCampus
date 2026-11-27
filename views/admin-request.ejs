@@ -1,0 +1,8 @@
+<section class="panel auth"><a class="back" href="/login">← Sign in</a><h1>Request admin access</h1><p>An existing administrator must review and approve your request before you can sign in.</p><form method="post"><input type="hidden" name="_csrf" value="<%= csrf %>">
+<% const f=(name,label,extra={})=>include('input',{name,label,value:values[name],required:true,...extra}); %>
+<%- f('full_name','Full name',{min:2,max:100}) %>
+<%- f('email','Email address',{type:'email',max:254}) %>
+<%- f('password','Choose a password',{type:'password',min:8,pattern:'(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9]).{8,}'}) %>
+<small>Use at least 8 characters, one uppercase letter, one lowercase letter and a number.</small>
+<%- f('confirm','Confirm password',{type:'password'}) %>
+<button>Send access request</button></form></section>

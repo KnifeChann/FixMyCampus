@@ -1,0 +1,44 @@
+<a class="back" href="/<%= user.role %>/complaints">← Back to complaints</a>
+<div class="headline">
+<div><small><%= c.reference_id %></small>
+<h1><%= c.title %></h1>
+</div><span class="badge <%= c.status.replace(' ','') %>"><%= c.status %></span>
+</div>
+<div class="grid">
+<section class="panel">
+<h2>Issue details</h2><p class="preserve"><%= c.description %></p><dl><% for(const [k,v] of [['Category',c.category],['Priority',c.priority],['Location',[c.building,c.floor,c.room].filter(Boolean).join(' · ')],['Assigned department',c.assigned_department]]){ %>
+<dt><%= k %></dt>
+<dd><%= v %></dd><% } %>
+<dt>Submitted</dt>
+<dd><time datetime="<%= c.created_at %>"><%= c.created_at %></time></dd>
+<dt>Last updated</dt>
+<dd><time datetime="<%= c.updated_at %>"><%= c.updated_at %></time></dd></dl>
+<h3>Supporting photograph</h3><% if(c.image_path){ %>
+<a href="/complaints/<%= c.id %>/image" target="_blank" rel="noopener"><img class="evidence" src="/complaints/<%= c.id %>/image" alt="Photograph attached to this issue"></a><% }else{ %><p>No photograph was attached to this complaint.</p><% } %>
+</section>
+<section class="panel">
+<h2>Resolution progress</h2><% if(c.status==='Rejected'){ %><p class="badge Rejected">Rejected</p><% }else{const steps=['Submitted','Pending','In Progress','Resolved']; %><ol class="tracker"><% steps.forEach((step,i)=>{ %>
+<li class="<%= i<=steps.indexOf(c.status)?'done':'' %>" <%= c.status===step?'aria-current=step':'' %>><%= step %></li><% }); %>
+</ol><% } %>
+<h3>Administrator remarks</h3><p class="preserve"><%= c.admin_remarks||'No administrator remarks have been added yet.' %></p>
+<% if(user.role==='admin'){ %>
+<h3>Submitted by</h3><p><%= c.full_name %> · <%= c.roll_number %><br><%= c.department %> · <%= c.academic_year %><br><%= c.email %></p><% } %>
+</section>
+</div>
+<% if(user.role==='admin'){ %>
+<section class="panel">
+<h2>Manage complaint</h2>
+<form method="post" action="/admin/complaints/<%= c.id %>/update">
+<input type="hidden" name="_csrf" value="<%= csrf %>">
+<input type="hidden" name="revision" value="<%= c.revision %>">
+<div class="grid"><%- include('input',{name:'assigned_department',label:'Maintenance department',items:opts.assigned_department,value:c.assigned_department,required:true}) %><%- include('input',{name:'status',label:'Status',items:[c.status,...transitions[c.status]],value:c.status,required:true}) %>
+</div>
+<label>Administrator remarks<textarea name="admin_remarks" maxlength="1000"><%= c.admin_remarks %></textarea></label><small>A reason is required to reject or reopen a complaint.</small>
+<button>Save changes</button>
+</form>
+</section><% } %>
+<section class="panel">
+<h2>Activity timeline</h2><ol class="timeline"><% for(const e of events){ %>
+<li><strong><%= e.action_type %><%= e.previous_status?' · '+e.previous_status+' → '+e.new_status:'' %></strong><small><%= e.full_name %> · <time datetime="<%= e.created_at %>"><%= e.created_at %></time></small><% if(e.remarks){ %><p class="preserve"><%= e.remarks %></p><% } %></li><% } %>
+</ol>
+</section>

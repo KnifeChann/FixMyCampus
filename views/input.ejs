@@ -1,0 +1,6 @@
+<label><%= label %><% if(typeof items!=='undefined'){ %>
+<select name="<%= name %>" <%= required?'required':'' %>><% if(typeof blank!=='undefined'){ %>
+<option value=""><%= blank %></option><% } %><% for(const option of items){const v=Array.isArray(option)?option[0]:option,t=Array.isArray(option)?option[1]:option; %>
+<option value="<%= v %>" <%= String(value||'')===v?'selected':'' %>><%= t %></option><% } %></select><% }else{const kind=typeof type==='undefined'?'text':type; %><span class="inputbox">
+<input type="<%= kind %>" name="<%= name %>" value="<%= kind==='password'?'':value||'' %>" <%= required?'required':'' %> <% if(typeof min!=='undefined'){ %>minlength="<%= min %>"<% } %> <% if(typeof max!=='undefined'){ %>maxlength="<%= max %>"<% } %> <% if(typeof pattern!=='undefined'){ %>pattern="<%= pattern %>" title="Use uppercase, lowercase and a number"<% } %>><% if(kind==='password'){ %>
+<button type="button" class="toggle">Show</button><% } %></span><% } %></label>

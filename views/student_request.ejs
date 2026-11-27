@@ -1,0 +1,5 @@
+<h1>Request admin access</h1>
+<section class="panel"><p>Apply using your existing account, <strong><%= user.email %></strong>.</p>
+<% if(state==='Pending'){ %><p role="status">Pending administrator review.</p><% }else{ %>
+<% if(state==='Rejected'){ %><p>Your previous request was rejected. You can apply again.</p><% } %>
+<form method="post"><input type="hidden" name="_csrf" value="<%= csrf %>"><button>Send access request</button></form><% } %></section>

@@ -1,0 +1,50 @@
+<section class="hero">
+<div class="hero-copy">
+<h1>A Better Campus<br>Starts With <em>You.</em></h1><p>Broken fan? Leaking tap? Report it here and follow the repair.</p>
+<div class="actions">
+<a class="btn" href="<%= user?.role==='admin'?'/admin/complaints':'/student/report' %>">Report an Issue <span>↗</span></a>
+<a class="secondary" href="#features">Explore Features</a>
+</div>
+</div>
+<div class="campus" aria-label="Campus building illustration">
+<div class="sun">
+</div>
+<div class="wing left">
+</div>
+<div class="wing right">
+</div>
+<div class="tower"><i data-lucide="landmark"></i>
+<div class="doors">
+</div>
+</div>
+<div class="steps">
+</div>
+<div class="sample-ticket"><small>Sample report · FMC-0012</small><strong>Ceiling fan not working</strong><span>Academic Block · Room 301</span></div><div class="ground">
+</div>
+</div>
+</section>
+<section class="issue-strip" aria-label="Issue types"><strong>Issue types ↗</strong><% for(const [icon,label] of [['zap','Electrical'],['wifi','Wi-Fi'],['armchair','Furniture'],['droplet','Water supply'],['sparkles','Cleanliness']]){ %><span><i data-lucide="<%= icon %>"></i><%= label %></span><% } %></section>
+<section id="features">
+<h2>Campus maintenance in one place</h2>
+<div class="features"><% for(const [icon,name,desc] of [['pencil','Easy Issue Reporting','Pinpoint the block, floor and room so the team knows where to go.'],['camera','Photo-Based Complaints','Attach a photograph to show exactly what needs attention.'],['route','Transparent Status Tracking','Follow each update from submission through resolution.'],['layout-dashboard','Centralized Administration','Review student reports from one maintenance dashboard.'],['wrench','Organized Maintenance Management','Assign each issue to the department responsible for repairs.'],['chart-column','Data-Driven Insights','See which categories and locations need attention.']]){ %>
+<article><i data-lucide="<%= icon %>"></i>
+<h3><%= name %></h3><p><%= desc %></p>
+</article><% } %>
+</div>
+</section>
+<section id="how">
+<h2>How it works</h2><ol class="flow">
+<li>Create a student account.</li>
+<li>Report the issue and its location.</li>
+<li>Administration reviews and assigns it.</li>
+<li>Track progress until resolution.</li>
+</ol>
+</section>
+<section id="about" class="about">
+<div>
+<h2>Built for everyday campus issues</h2><p>A broken chair, a leaking tap or a Wi-Fi outage can disrupt a whole class. FixMyCampus keeps the report, the maintenance team's response and the repair history together.</p>
+<div class="chips"><% for(const c of ['Electrical','Internet connectivity','Furniture','Water supply','Cleanliness','Computer laboratories']){ %><span><%= c %></span><% } %>
+</div>
+</div>
+<a class="btn" href="/register">Create an account</a>
+</section>

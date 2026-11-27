@@ -1,0 +1,16 @@
+<section class="panel auth">
+<a class="back" href="/">← Home</a>
+<h1><%= title %></h1><p><%= register?'Register your student details to start tracking campus issues.':'Sign in to your campus workspace.' %></p>
+<form method="post">
+<input type="hidden" name="_csrf" value="<%= csrf %>">
+<% const f=(name,label,extra={})=>include('input',{name,label,value:values[name],required:true,...extra}); if(register){ %>
+<%- f('full_name','Full name',{min:2,max:100}) %><%- f('roll_number','College roll number',{max:60}) %>
+<div class="grid"><%- f('department','Department',{items:opts.department,blank:'Select department'}) %><%- f('academic_year','Academic year',{items:opts.academic_year,blank:'Select year'}) %>
+</div><% } %>
+<%- f('email','Email address',{type:'email',max:254}) %><%- f('password','Password',{type:'password',...(register?{min:8,pattern:'(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9]).{8,}'}:{})}) %>
+<% if(register){ %><small>Use at least 8 characters, one uppercase letter, one lowercase letter and a number.</small><%- f('confirm','Confirm password',{type:'password'}) %><% } %>
+<button><%= register?'Create account':'Log in' %></button>
+</form>
+<a href="<%= register?'/login':'/register' %>"><%= register?'Already registered? Log in':'New student? Create an account' %></a>
+<% if(!register){ %><p><a href="/admin/request">Need administrator access? Request an account</a></p><% } %>
+</section>

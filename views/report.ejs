@@ -1,0 +1,23 @@
+<h1>Report an issue</h1><p>Tell the maintenance team what happened and where to find it.</p>
+<form class="panel edit" method="post" enctype="multipart/form-data">
+<input type="hidden" name="_csrf" value="<%= csrf %>"><% const f=(name,label,extra={})=>include('input',{name,label,value:values[name]||'',required:true,...extra}); %>
+<h2>Issue information</h2><%- f('title','Issue title',{min:5,max:120}) %><%- f('category','Category',{items:opts.category,blank:'Select category'}) %>
+<h2>Campus location</h2>
+<div class="grid"><%- f('building','Building or block',{items:opts.building,blank:'Select building'}) %><%- f('floor','Floor',{items:opts.floor,blank:'Select floor'}) %>
+</div>
+<div id="custom"><%- f('custom_building','Other building or location',{required:false,max:100}) %>
+</div><%- f('room','Room or specific location (optional)',{required:false,max:100}) %>
+<h2>Description and priority</h2>
+<label>Description<textarea name="description" required minlength="15" maxlength="1500" placeholder="Describe the issue, where it occurred and anything that may help the team."><%= values.description||'' %></textarea></label><small id="counter"></small>
+<%- f('priority','Priority',{items:opts.priority,value:values.priority||'Medium'}) %><p class="hint">Low for minor repairs, Medium for disrupted activities, High for urgent attention. Report immediate emergencies directly to campus authorities.</p>
+<h2>Supporting photograph</h2>
+<div class="drop">
+<label>Drop or browse for one photograph<input type="file" name="photo" accept=".jpg,.jpeg,.png,.webp"></label><small>Optional · JPG, PNG or WebP · Up to 4 MB</small>
+<div id="preview">
+</div>
+</div>
+<div class="actions">
+<button>Submit complaint</button>
+<a href="/student/dashboard">Cancel</a>
+</div>
+</form>

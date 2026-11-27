@@ -1,0 +1,21 @@
+<h1>My profile</h1>
+<div class="grid">
+<section class="panel">
+<h2>Student details</h2><dl>
+<dt>Email</dt>
+<dd><%= user.email %></dd>
+<dt>Roll number</dt>
+<dd><%= user.roll_number %></dd></dl>
+<form method="post" action="/student/profile">
+<input type="hidden" name="_csrf" value="<%= csrf %>"><% const f=(name,label,extra={})=>include('input',{name,label,value:user[name]||'',required:true,...extra}); %><%- f('full_name','Full name',{min:2,max:100}) %><%- f('department','Department',{items:opts.department}) %><%- f('academic_year','Academic year',{items:opts.academic_year}) %>
+<button>Save profile</button>
+</form>
+</section>
+<section class="panel">
+<h2>Change password</h2><% if(q.changed){ %><p role="status">Password updated.</p><% } %>
+<form method="post" action="/student/change-password">
+<input type="hidden" name="_csrf" value="<%= csrf %>"><%- f('current_password','Current password',{type:'password'}) %><%- f('password','New password',{type:'password',min:8,pattern:'(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9]).{8,}'}) %><small>Use uppercase, lowercase and a number.</small><%- f('confirm','Confirm new password',{type:'password'}) %>
+<button>Change password</button>
+</form>
+</section>
+</div>

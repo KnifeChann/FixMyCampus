@@ -1,0 +1,5 @@
+<% const pages=Math.max(1,Math.ceil(count/10));const href=n=>'?'+new URLSearchParams({...q,page:String(n)}); %>
+<nav class="pager" aria-label="Pagination"><span><%= count %> matching · Page <%= page %> of <%= pages %></span><% if(page>1){ %>
+<a href="<%= href(page-1) %>">Previous</a><% }if(page<pages){ %>
+<a href="<%= href(page+1) %>">Next</a><% } %>
+</nav>

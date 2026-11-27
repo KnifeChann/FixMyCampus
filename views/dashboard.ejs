@@ -1,0 +1,34 @@
+<% const admin=user.role==='admin'; %>
+<div class="headline">
+<div>
+<h1><%= admin?title:'Welcome back, '+user.full_name %></h1><p><%= admin?'Review campus issues, assign repairs and follow outstanding work.':'Report a campus issue and follow the maintenance team’s response.' %></p>
+</div><% if(!admin){ %>
+<a class="btn" href="/student/report">Report new issue</a><% }else{ %><time datetime="<%= new Date().toISOString() %>"><%= new Date().toISOString().slice(0,10) %></time><% } %>
+</div>
+<div class="metrics"><% const cards=[['Total complaints',total,'clipboard-list'],...opts.status.map((k,i)=>[k,counts[k],['clock','wrench','circle-check','circle-x'][i]])];if(admin)cards.push(['Registered students',students,'users'],['High-priority open',urgent.length,'flag'],['Resolution rate',(total?Math.round(counts.Resolved*1000/total)/10:0)+'%','activity']);for(const [label,n,icon] of cards){ %>
+<article><i data-lucide="<%= icon %>"></i><span><%= label %></span><b><%= n %></b>
+</article><% } %>
+</div>
+<% if(total){ %>
+<div class="charts"><% for(const chart of charts){ %>
+<section class="panel">
+<h2><%= chart.title %></h2>
+<div class="plot"><canvas data-chart="<%= JSON.stringify(chart) %>" role="img" aria-label="<%= chart.labels.map((x,i)=>x+': '+chart.values[i]).join(', ') %>"></canvas>
+</div><details><summary>View chart data</summary><% chart.labels.forEach((label,i)=>{ %><p><%= label %> · <%= chart.values[i] %></p><% }); %></details>
+</section><% } %>
+</div><script defer src="/vendor/chart.js"></script><% }else if(!admin){ %>
+<div class="panel">
+<h2>You haven't reported any campus issues yet.</h2>
+<a href="/student/report">Report your first issue</a>
+</div><% } %>
+<section class="panel">
+<div class="headline">
+<h2>Recent complaints</h2>
+<a href="/<%= user.role %>/complaints">View all</a>
+</div><%- include('table') %>
+</section>
+<% if(admin){ %>
+<section class="panel">
+<h2>High-priority open issues</h2><% if(!urgent.length){ %><p>No high-priority issues are open.</p><% }for(const c of urgent){ %><p>
+<a href="/admin/complaints/<%= c.id %>"><%= c.reference_id %> · <%= c.title %></a></p><% } %>
+</section><% } %>
